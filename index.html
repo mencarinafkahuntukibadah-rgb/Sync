@@ -6963,8 +6963,7 @@
       if (resetPwChk && resetPwChk.checked) {
         if (!clsId) { showToast('Pilih satu kelas tertentu sebelum membuat password baru.', 'warning'); return; }
         if (!confirm('Buat password baru untuk seluruh siswa di kelas ini? Password lama akan diganti.')) return;
-        const pwRes = await callBackend('
-', [STATE.token, clsId], 'Membuat password baru siswa...');
+        const pwRes = await callBackend('resetStudentPasswords', [STATE.token, clsId], 'Membuat password baru siswa...');
         if (!pwRes || !pwRes.success) { showToast((pwRes && pwRes.message) ? pwRes.message : 'Gagal membuat password.', 'error'); return; }
         (pwRes.credentials || []).forEach(c => { credentialMap[c.StudentID] = c.Password; });
         await refreshTeacherData();
